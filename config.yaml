@@ -1,0 +1,35 @@
+# MigaCam · configuración. Las claves y tokens NO van acá: van en .env y se usan como ${VAR}.
+
+# Cada cuánto sacar fotos, en minutos. Se alinea al reloj: con 10 → 14:00, 14:10, 14:20...
+interval_minutes: 10
+
+# Zona horaria de la planta (ej. America/Argentina/Buenos_Aires). Vacío = la del equipo.
+timezone: ""
+
+# Horario de producción. Fuera de este horario no se sacan fotos.
+# Si start es mayor que end, el turno cruza la medianoche (ej. 22:00 a 06:00).
+schedule:
+  days: [mon, tue, wed, thu, fri, sat]
+  start: "06:00"
+  end: "22:00"
+
+send:
+  mode: collage   # collage (una foto con todos los puntos) | individual | none
+
+storage_dir: fotos
+
+# Por ahora, cámaras de prueba. Cuando sepamos qué cámaras hay, cambiar `source`:
+#   source: {type: rtsp, url: "rtsp://${CAM_USER}:${CAM_PASS}@192.168.1.64:554/Streaming/Channels/101"}
+#   source: {type: snapshot, url: "http://192.168.1.64/ISAPI/Streaming/channels/101/picture",
+#            user: "${CAM_USER}", password: "${CAM_PASS}", auth: digest}
+#   source: {type: file, path: ejemplos/horno.jpg}
+points:
+  - id: entrada-masa
+    label: Entrada masa
+    source: {type: test, seed: 1}
+  - id: entrada-horno
+    label: Entrada horno
+    source: {type: test, seed: 2}
+  - id: salida-horno
+    label: Salida horno
+    source: {type: test, seed: 3}
