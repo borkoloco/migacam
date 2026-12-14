@@ -1,0 +1,43 @@
+{
+  "name": "migacam",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MigaCam: saca fotos de la línea cada X minutos y las manda a un grupo de WhatsApp.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/cli.ts run",
+    "once": "node src/cli.ts once",
+    "vincular": "node src/cli.ts vincular",
+    "grupos": "node src/cli.ts grupos",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc && tsc -p web",
+    "build": "vite build",
+    "dev:web": "vite"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "baileys": "^7.2.1",
+    "hono": "^5.0.2",
+    "pino": "^10.4.0",
+    "qrcode": "^1.5.4",
+    "qrcode-terminal": "^0.12.0",
+    "sharp": "^0.35.6",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/qrcode-terminal": "^0.12.2",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

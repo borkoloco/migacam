@@ -1,4 +1,6 @@
-# MigaCam · configuración. Las claves y tokens NO van acá: van en .env y se usan como ${VAR}.
+# MigaCam · configuración de ejemplo. Se copia a config.yaml la primera vez que se corre.
+# Normalmente se edita desde el panel web. config.yaml no se sube a git.
+# Las claves de las cámaras se pueden escribir acá o usar ${VAR} con valores de .env.
 
 # Cada cuánto sacar fotos, en minutos. Se alinea al reloj: con 10 → 14:00, 14:10, 14:20...
 interval_minutes: 10
@@ -14,12 +16,17 @@ schedule:
   end: "22:00"
 
 send:
-  mode: collage   # collage (una foto con todos los puntos) | individual | none
+  mode: individual   # individual (una foto por punto) | collage (una foto con todos) | none
 
 storage_dir: fotos
 
-# Por ahora, cámaras de prueba. Cuando sepamos qué cámaras hay, cambiar `source`:
-#   source: {type: rtsp, url: "rtsp://${CAM_USER}:${CAM_PASS}@192.168.1.64:554/Streaming/Channels/101"}
+# A quién mandar las fotos: números con código de país (5493851234567) o grupos (…@g.us).
+whatsapp:
+  destinos: []
+
+# Por ahora, cámaras de prueba. Cuando llegue la cámara, cambiar `source`. Ejemplo para TP-Link VIGI:
+#   source: {type: rtsp, url: "rtsp://${CAM_USER}:${CAM_PASS}@192.168.1.64:554/stream1"}
+# Otros:
 #   source: {type: snapshot, url: "http://192.168.1.64/ISAPI/Streaming/channels/101/picture",
 #            user: "${CAM_USER}", password: "${CAM_PASS}", auth: digest}
 #   source: {type: file, path: ejemplos/horno.jpg}
